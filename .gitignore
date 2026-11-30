@@ -1,0 +1,16 @@
+# Virtual environment: recreate with  python3.12 -m venv .venv
+.venv/
+
+# Generated data: the pipeline writes it on every run
+*.parquet
+data/
+
+# Personal instructions for Claude Code (kept local)
+CLAUDE.md
+
+# Python
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
