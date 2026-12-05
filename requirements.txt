@@ -2,3 +2,5 @@ httpx
 pydantic
 tenacity
 pyarrow
+polars
+fastavro

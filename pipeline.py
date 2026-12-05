@@ -8,6 +8,7 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 import json
 from datetime import datetime
+from pathlib import Path
 
     # un diccionario -> una línea de texto
 
@@ -59,22 +60,24 @@ async def main():
     print(f"Accepted: {len(accepted)} | Rejected: {len(rejected)}")
    
        # 1. Valid rows -> Parquet
+    Path("data/weather").mkdir(parents=True, exist_ok=True)
+
     if accepted:
         rows = [weather.model_dump() for weather in accepted]
         table = pa.Table.from_pylist(rows)
         path_id = datetime.now().strftime("%Y%m%d_%H%M%S")
         pq.write_table(table, f"data/weather/weather_{path_id}.parquet")
-        print(f"Saved {table.num_rows} rows to weather_{path_id}.parquet")
+        print(f"Saved {table.num_rows} rows to data/weather/weather_{path_id}.parquet")
     else:
         print("No valid rows, nothing saved")
 
     # 2. Rejected rows -> quarantine
     if rejected:
-        with open("quarantine.jsonl", "a") as file:
+        with open("data/quarantine.jsonl", "a") as file:
             for record in rejected:
                 record["rejected_at"] = datetime.now().isoformat()
                 file.write(json.dumps(record) + "\n")
-        print(f"Sent {len(rejected)} rows to quarantine.jsonl")
+        print(f"Sent {len(rejected)} rows to data/quarantine.jsonl")
 
 if __name__ == "__main__":
     asyncio.run(main())
